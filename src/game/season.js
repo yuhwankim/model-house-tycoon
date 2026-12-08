@@ -73,6 +73,7 @@ export function scout(s, source, focus, rng = Math.random) {
   const visit = source === 'head' ? 'head' : 'street';
   if (s.visits[visit] || !spend(s,source === 'head' ? 180 : 90)) return;
   s.visits[visit] = true;
+  if (source === 'street') s.streetDistrict = focus;
   if (source === 'head') focus = pick(3,rng);
   s.market.push(candidate(s,source,focus,rng),candidate(s,source,rng()<.68 ? focus : pick(3,rng),rng));
   log(s,source === 'head' ? '헤드헌팅 후보 2명이 등록됐습니다.' : DISTRICTS[focus]+'에서 후보 2명을 찾았습니다.');
@@ -164,6 +165,7 @@ export function endWeek(s, rng = Math.random) {
   s.performance = {};
   s.bookings = {};
   s.visits = {};
+  delete s.streetDistrict;
   s.week++;
   if (s.week > LIMIT || s.cash < OVERHEAD) {
     s.result = s.week <= LIMIT ? '운영비 부족' : s.cash >= 4200 && s.fame >= 10 ? '시즌 목표 달성' : '시즌 종료';

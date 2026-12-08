@@ -83,3 +83,5 @@ small{color:var(--muted)}
 .street-actor-1{left:68%;top:63%}.street-actor .portrait{width:clamp(48px,8vw,104px)}.street-actor[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
 .premiere-cast{display:flex;gap:5px;justify-content:center}.premiere-cast .portrait{width:clamp(42px,13vw,90px);transform:rotate(-4deg)}.premiere-cast .portrait:nth-child(even){transform:rotate(4deg)}
 .premiere ul{padding-left:20px;line-height:1.6}
+.budget-warning{margin:12px 0 0;padding:9px 12px;border:1px solid #ba7782;border-radius:8px;background:#482837;color:#ffe0d9}
+.week-footer .budget-warning{flex:0 0 100%;color:#ffe0d9}

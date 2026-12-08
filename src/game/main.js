@@ -89,9 +89,11 @@ function profile(model) {
 
 function marketView() {
   const full = state.roster.length >= 5;
+  const onStreet = state.market.some(model=>model.kind === 'street');
   return `<p>지역을 골라 신인 후보를 만나세요. 경력자는 계약 제안을 보내 영입할 수 있어요.</p>
     <div class="controls">
       ${DISTRICTS.map((district,i)=>button(district+' · '+TALENTS[i]+' / 90만','street',i,state.visits.street||!canSpend(state,90))).join('')}
+      ${street === null && onStreet ? button('거리 캐스팅 현장으로 돌아가기','revisit','',false,'primary') : ''}
       ${button('헤드헌팅 / 180만','head','',state.visits.head||!canSpend(state,180),'special')}
     </div>${full ? '<p>소속 모델 정원 5명을 채웠어요.</p>' : ''}
     ${state.market.filter(model=>model.kind === 'head' || model.id === focusedCandidate).map(model=>`<article class="candidate">${profile(model)}<div class="controls">
@@ -192,6 +194,7 @@ function render() {
         ${scene(model)}
         ${modelPicker()}
         <div class="week-footer">
+          ${!state.result && remaining > state.cash ? '<p class="budget-warning" role="alert">예정 비용이 보유금을 넘었어요. 훈련·촬영 일정을 줄이거나 원정 의뢰를 취소하면 주를 마감할 수 있어요.</p>' : ''}
           <p>${state.result ? '시즌이 끝났습니다.' : '예정 비용 '+money(remaining)+' · 고정비 '+money(OVERHEAD)+' 포함'}</p>
           <div class="controls">${button(showJournal ? '결산 닫기':'운영 일지','journal')}
           ${state.result ? button('새 시즌 시작','restart','','','primary') : button('주 마감 →','advance','',state.cash<remaining,'primary')}</div>
@@ -236,6 +239,7 @@ root.addEventListener('click', event => {
 
   if (action === 'close-premiere') premiere = null;
   else if (action === 'home') street = null;
+  else if (action === 'revisit') street = state.streetDistrict ?? state.market.find(entry=>entry.kind === 'street')?.focus ?? 0;
   else if (action === 'approach') {
     focusedCandidate = Number(id);
     reported = '후보의 프로필을 열었어요. 테스트 촬영 또는 영입을 제안할 수 있어요.';
