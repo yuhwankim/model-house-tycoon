@@ -1,0 +1,78 @@
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e=[`런웨이`,`화보`,`광고`],t=[`성수`,`한남`,`홍대`],n=[`윤서`,`시우`,`지안`,`도현`,`유진`,`서진`,`태오`,`해인`,`연우`,`이안`,`다온`,`정원`],r=[{brief:`절제된 표정의 미니멀 룩북`,name:`모노 스튜디오 룩북`,kind:1,level:23,fee:2100,fame:1},{brief:`자연스러운 제품 사용 연기`,name:`오브 데일리 커머스`,kind:2,level:26,fee:2500,fame:1},{brief:`바이어 앞에서 안정적인 워킹`,name:`서울 쇼룸 프레젠테이션`,kind:0,level:27,fee:2600,fame:1},{brief:`카메라 앞에서 여러 표정과 포즈 전환`,name:`뮤트 매거진 표지`,kind:1,level:43,fee:3900,fame:2},{brief:`클로즈업과 반복 촬영에 강한 광고 모델`,name:`노베 뷰티 전국 캠페인`,kind:2,level:47,fee:5800,fame:3},{brief:`쇼의 시작을 맡을 메인 워커`,name:`서울 컬렉션 오프닝`,kind:0,level:45,fee:4700,fame:2},{brief:`국내 메인 런웨이 실적이 있는 모델`,name:`밀라노 시즌 캠페인`,kind:0,level:69,fee:11500,fame:5}],i=(e,t)=>Math.floor(t()*e);function a(t,r,a,o){let s=o(),c=s<.005?96+i(5,o):s<.08?78+i(15,o):49+i(28,o),l=o()<.5?`여성`:`남성`,u=e.map((e,t)=>(r===`head`?31:15)+i(13,o)+(a===t?9:0));return{id:t.nextId++,name:n[i(n.length,o)],gender:l,kind:r,focus:a,potential:c,speed:2+i(4,o),stats:u,fatigue:0,portfolio:[],assessed:r===`head`,fee:r===`head`?500+i(7,o)*100:120,share:25,invested:0,earned:0}}function o(e=Math.random){let t={week:1,cash:4200,fame:0,nextId:1,roster:[],market:[],tasks:{},bookings:{},visits:{},clients:{},ledger:[],log:[`첫 시즌이 시작됐습니다. 훈련과 수주를 함께 계획하세요.`],result:null};return t.roster=[a(t,`street`,2,e),a(t,`street`,0,e)],t.roster[0].gender=`여성`,t.roster[1].gender=`남성`,t}function s(e){return r.filter((t,n)=>n<3?!0:n===6?e.fame>=8&&e.week%3==0:e.fame>=2&&(n+e.week)%2==0)}function c(e,t){return t.level>=69&&!e.portfolio.includes(`서울 컬렉션 오프닝`)?`서울 컬렉션 오프닝 실적 필요`:``}function l(e,t){return e.clients?.[t.name]??0}function u(e,t,n){let r=l(n,t)>=2?1.15:1;return Math.round(t.fee*r*e.share/100)}function d(e,t,n){if(c(e,t))return 0;let r=e.focus===t.kind?12:0;return Math.max(8,Math.min(96,62+(e.stats[t.kind]-t.level)*2+r+Math.min(12,new Set(e.portfolio).size*3)+Math.min(12,l(n,t)*4)+Math.min(10,n.fame)-Math.floor(e.fatigue/4)))}var f=(e,t)=>{e.log=[t,...e.log].slice(0,14)};function p(e,t){return e.cash>=t+160}var m=(e,t)=>p(e,t)?(e.cash-=t,!0):!1;function ee(e,n,r,o=Math.random){let s=n===`head`?`head`:`street`;!e.visits[s]&&m(e,n===`head`?180:90)&&(e.visits[s]=!0,n===`head`&&(r=i(3,o)),e.market.push(a(e,n,r,o),a(e,n,o()<.68?r:i(3,o),o)),f(e,n===`head`?`헤드헌팅 후보 2명이 등록됐습니다.`:t[r]+`에서 후보 2명을 찾았습니다.`))}function h(e,t){!t.assessed&&m(e,140)&&(t.assessed=!0,t.invested+=140,f(e,t.name+` 테스트 촬영을 마쳤습니다.`))}function g(e,t,n,r=Math.random){let i=t.fee+(n?300:0);e.roster.length>=5||!p(e,i)||(e.market=e.market.filter(e=>e.id!==t.id),t.kind===`head`&&r()>=(n?.9:.58)?f(e,t.name+`이(가) 경쟁 제안을 선택했습니다.`):(m(e,i),t.invested+=i,n&&(t.share=20),e.roster.push(t),f(e,t.name+` 계약 체결. 에이전시 몫 `+t.share+`%.`)))}function _(e){!e.studio&&m(e,500)&&(e.studio=1,f(e,`조명 장비를 설치했습니다. 소속 모델 테스트 촬영이 150만 원으로 줄었어요.`))}function v(e){return 160+Object.values(e.tasks).filter(e=>e.startsWith(`train`)).length*150+Object.values(e.tasks).filter(e=>e===`test`).length*(e.studio?150:200)+Object.values(e.bookings).filter(e=>e.level>=69).length*700}function te(t,n=Math.random){let r=v(t);if(t.cash<r)return;t.cash-=r,t.clients??={},t.ledger??=[];let i={week:t.week,cost:r,income:0,wins:0},a=[],o=t.fame;for(let r of t.roster){let s=t.tasks[r.id],c=t.bookings[r.id];if(c){if(c.level>=69&&(r.invested+=700),n()*100<d(r,c,{...t,fame:o})){let e=u(r,c,t);i.income+=e,i.wins++,a.push(c.name),t.cash+=e,t.fame+=c.fame,r.earned+=e,r.portfolio.push(c.name),f(t,r.name+` · `+c.name+` 수주 / 수수료 `+e+`만 원`)}else f(t,r.name+` · `+c.name+` 탈락 / `+(r.fatigue>=40?`컨디션 관리 필요`:r.stats[c.kind]<c.level?`요구 실력에 미달`:`다른 후보가 최종 선정됨`));r.fatigue=Math.min(100,r.fatigue+24)}else if(s===`test`)r.assessed=!0,r.invested+=t.studio?150:200,r.portfolio.push(t.performance?.[r.id]?`에디토리얼 테스트 컷`:`스튜디오 테스트`),r.fatigue=Math.min(100,r.fatigue+10),f(t,r.name+` · 테스트 촬영 완료`);else if(s?.startsWith(`train`)){let n=Number(s.at(-1)),i=Math.max(1,r.speed-Math.floor(r.fatigue/35))+(t.performance?.[r.id]??0),a=r.potential-(n===r.focus?0:12);r.stats[n]=Math.max(r.stats[n],Math.min(a,r.stats[n]+i)),r.invested+=150,r.fatigue=Math.min(100,r.fatigue+20),f(t,r.name+` · `+e[n]+` 훈련 완료`)}else r.fatigue=Math.max(0,r.fatigue-40)}for(let e of a)t.clients[e]=(t.clients[e]??0)+1;t.ledger.push(i),t.market=[],t.tasks={},t.performance={},t.bookings={},t.visits={},t.week++,(t.week>12||t.cash<160)&&(t.result=t.week<=12?`운영비 부족`:t.cash>=4200&&t.fame>=10?`시즌 목표 달성`:`시즌 종료`)}var y=document.querySelector(`#game`),b=`model-tycoon-season-v1`,x={scout:[`⌖`,`거리 캐스팅`],photo:[`◉`,`촬영 스튜디오`],train:[`✦`,`런웨이 연습실`],booking:[`◇`,`브랜드 캐스팅`]},ne={rest:`휴식`,test:`테스트 촬영`,train0:`런웨이 훈련`,train1:`화보 훈련`,train2:`광고 훈련`},S=e=>e.toLocaleString(`ko-KR`)+`만`,C=e=>(e<0?`−`:`+`)+S(Math.abs(e));function w(){try{let e=JSON.parse(localStorage.getItem(b));if(e?.roster?.length&&e.tasks&&e.bookings)return e}catch{}return o()}var T=w(),E=T.roster[0].id,D=`scout`,O=!1,k=null,A=null,j=null,M=null,N,P=!1,F=``,I=()=>T.roster.find(e=>e.id===E)??T.roster[0],L=(e,t,n=``,r=!1,i=``)=>`<button class="${i}" data-action="${t}" data-id="${n}" type="button" ${r?`disabled`:``}>${e}</button>`;function R(e=!0){if(P)try{N??=new AudioContext,N.resume();let t=N.createOscillator(),n=N.createGain();t.frequency.setValueAtTime(e?620:230,N.currentTime),t.frequency.exponentialRampToValueAtTime(e?880:180,N.currentTime+.15),n.gain.setValueAtTime(.075,N.currentTime),n.gain.exponentialRampToValueAtTime(.001,N.currentTime+.19),t.connect(n).connect(N.destination),t.start(),t.stop(N.currentTime+.2)}catch{}}function z(e){let t=(e.id-1)%3+(e.gender===`남성`?3:0);return`<span role="img" aria-label="${e.name} 초상" class="portrait face-${t}"></span>`}function B(e){return T.bookings[e.id]?.name??ne[T.tasks[e.id]]??`대기`}function V(){let e=(T.ledger??[]).slice(-4).reverse();return`<div class="journal"><h3>주간 결산</h3>
+    ${e.length?e.map(e=>`<p>${e.week}주 · ${e.wins}건 <strong>${C(e.income-e.cost)}</strong></p>`).join(``):`<p>첫 주를 마치면 결산이 기록됩니다.</p>`}
+    <h3>운영 기록</h3><ul>${T.log.map(e=>`<li>${e}</li>`).join(``)}</ul></div>`}function H(){return`<div class="roster" aria-label="소속 모델">${T.roster.map(t=>`<button type="button" class="roster-card" data-action="model" data-id="${t.id}" aria-pressed="${t.id===E}">
+      ${z(t)}<span><strong>${t.name}</strong><small>${e[t.focus]} · ${B(t)}</small></span>
+    </button>`).join(``)}</div>`}function U(t){return`<div class="profile">${z(t)}
+    <div><h3>${t.name} <small>${t.gender}</small></h3>
+    <p>${e[t.focus]} 특기 · ${t.assessed?`잠재력 `+t.potential:`잠재력 미확인`}</p>
+    <p>컨디션 ${100-t.fatigue}% <meter min="0" max="100" value="${100-t.fatigue}"></meter></p></div></div>
+    <div class="skills">${e.map((e,n)=>`<span>${e} <strong>${t.stats[n]}</strong></span>`).join(``)}</div>`}function W(){let n=T.roster.length>=5;return`<p>지역을 골라 신인 후보를 만나세요. 경력자는 계약 제안을 보내 영입할 수 있어요.</p>
+    <div class="controls">
+      ${t.map((t,n)=>L(t+` · `+e[n]+` / 90만`,`street`,n,T.visits.street||!p(T,90))).join(``)}
+      ${L(`헤드헌팅 / 180만`,`head`,``,T.visits.head||!p(T,180),`special`)}
+    </div>${n?`<p>소속 모델 정원 5명을 채웠어요.</p>`:``}
+    ${T.market.filter(e=>e.kind===`head`||e.id===A).map(e=>`<article class="candidate">${U(e)}<div class="controls">
+      ${e.assessed?``:L(`테스트 촬영 / 140만`,`assess`,e.id,!p(T,140))}
+      ${L((e.kind===`head`?`기본 · 58% / `:`영입 / `)+S(e.fee),`hire`,e.id,n||!p(T,e.fee),`primary`)}
+      ${e.kind===`head`?L(`우대 · 90% / `+S(e.fee+300),`premium`,e.id,n||!p(T,e.fee+300)):``}
+      </div>${e.kind===`head`?`<small>기본 수수료 25% · 우대 수수료 20%</small>`:``}</article>`).join(``)}`}function G(t){return`${U(t)}<p>이번 주에 어떤 역량을 키울지 정하세요. 연습 타이밍에 성공하면 성장 보너스를 얻어요.</p>
+  <div class="controls">
+    ${e.map((e,n)=>L(e+` 훈련 / 150만`,`train`,n,!1,T.tasks[t.id]===`train`+n?`primary`:``)).join(``)}
+    ${L(`휴식으로 변경`,`rest`,t.id)}
+  </div>`}function K(e){let t=[...new Set(e.portfolio)],n=T.studio??0;return`${U(e)}<p>촬영은 잠재력을 확인하고 포트폴리오에 남아요. 조명 장비에 투자하면 촬영비를 줄입니다.</p>
+  <div class="controls">${L(`테스트 촬영 / `+(n?`150만`:`200만`),`photo`,e.id,!1,`primary`)}
+  ${n?`<span class="badge">조명 장비 설치 완료</span>`:L(`조명 장비 구매 / 500만`,`upgrade`,``,!p(T,500))}</div>
+  <div class="contact-sheet"><h3>포트폴리오</h3>
+    ${t.length?t.map(t=>`<div>${z(e)}<span>${t}</span></div>`).join(``):`<p>촬영 또는 캠페인을 완료하면 첫 컷이 생겨요.</p>`}</div>`}function q(t){let n=s(T);return`${U(t)}
+    <p>의뢰에 어울리는 모델을 추천하세요. 같은 일감을 두 번 수주하면 고정 거래처가 됩니다.</p>
+    <div class="briefs">${n.map(n=>{let i=Object.entries(T.bookings).find(([,e])=>e.name===n.name),a=c(t,n),o=i?.[0]===String(t.id),s=!!(a||i&&!o);return`<article><small>${e[n.kind]} · 요구 실력 ${n.level}${l(T,n)>=2?` · 고정 거래처`:``}</small>
+        <h3>${n.name}</h3><p>${n.brief}</p><p>${a||`수주 확률 `+d(t,n,T)+`% · 수수료 `+S(u(t,n,T))}${n.level>=69?` · 원정비 700만`:``}</p>
+        ${L(o?`추천 취소`:i?`다른 모델 예약 중`:`이 모델 추천`,o?`rest`:`book`,o?t.id:r.indexOf(n),s,o?``:`primary`)}</article>`}).join(``)}</div>`}function J(e){if(k!==null&&D===`scout`&&!T.result){let e=T.market.filter(e=>e.kind===`street`);return`<div class="agency-scene street-scene" aria-label="거리 캐스팅 현장">
+      <div class="scene-vignette"></div>
+      ${L(`← 에이전시 복귀`,`home`,``,``,`scene-back`)}
+      ${e.map((e,t)=>`<button type="button" aria-label="${e.name}에게 다가가기"
+        class="street-actor street-actor-${t}" data-action="approach" data-id="${e.id}" aria-pressed="${e.id===A}">
+        ${z(e)}<span>${e.id===A?e.name:`다가가기`}</span></button>`).join(``)}
+      <div class="scene-title"><span>STREET CASTING</span><strong>${t[k]}</strong></div>
+    </div>`}return`<div class="agency-scene" aria-label="서울 에이전시">
+    <div class="scene-vignette"></div>
+    ${Object.entries(x).map(([e,[t,n]])=>`<button type="button" class="room room-${e}" data-action="room" data-id="${e}" aria-pressed="${D===e}"><b aria-hidden="true">${t}</b><span>${n}</span></button>`).join(``)}
+    <div class="actor actor-${D}" aria-hidden="true">${z(e)}<span>${e.name}</span></div>
+    <div class="scene-title"><span>SEOUL</span><strong>에이전시</strong></div>
+  </div>`}function Y(){return M?`<dialog open class="challenge" aria-labelledby="challenge-title">
+    <div class="challenge-stage ${M.kind}">${z(I())}<div class="flash"></div></div>
+    <h2 id="challenge-title">${M.kind===`photo`?`카메라 테스트`:`타이밍 세션`}</h2>
+    <p>흰 바늘이 민트색 구간에 들어올 때 버튼을 누르세요.</p>
+    <div class="timing" aria-hidden="true"><span></span><i></i></div>
+    <div class="controls">${L(M.kind===`photo`?`셔터 누르기`:`포즈 맞추기`,`hit`,``,``,`primary`)}
+    ${L(`일정만 잡기`,`skip`)}${L(`취소`,`cancel`)}</div>
+  </dialog>`:``}function X(){return j?`<dialog open class="challenge premiere" aria-labelledby="premiere-title">
+    <div class="challenge-stage"><div class="premiere-cast">${j.wins.map(e=>z(e.model)).join(``)}</div><div class="flash"></div></div>
+    <h2 id="premiere-title">${j.week}주 차 캠페인 공개</h2>
+    <ul>${j.wins.map(e=>`<li><strong>${e.model.name}</strong> · ${e.job}</li>`).join(``)}</ul>
+    <p>주간 손익 ${C(j.income-j.cost)}</p>
+    ${L(`에이전시로 돌아가기`,`close-premiere`,``,``,`primary`)}
+  </dialog>`:``}function Z(){let e=I(),t=v(T),n={scout:W,photo:K,train:G,booking:q},r=T.week===1&&!Object.keys(T.tasks).length?`첫 주예요. 신인을 만나거나, 소속 모델을 골라 브랜드에 추천해 보세요.`:`모델마다 이번 주 일정을 하나씩 진행할 수 있어요.`;y.innerHTML=`<div class="shell ${M||j?`is-challenging`:``}" ${M||j?`inert`:``}>
+    <header class="top"><div class="wordmark">MODEL HOUSE <small>모델 키우기 타이쿤</small></div>
+      <div class="hud"><span>주차 <b>${Math.min(T.week,12)}/12</b></span><span>보유금 <b>${S(T.cash)}</b></span><span>평판 <b>${T.fame}</b></span></div>
+      ${L(P?`효과음 켜짐`:`효과음 꺼짐`,`sound`)}</header>
+    <div class="game-layout">
+      <div class="world">
+        ${J(e)}
+        ${H()}
+        <div class="week-footer">
+          <p>${T.result?`시즌이 끝났습니다.`:`예정 비용 `+S(t)+` · 고정비 `+S(160)+` 포함`}</p>
+          <div class="controls">${L(O?`결산 닫기`:`운영 일지`,`journal`)}
+          ${T.result?L(`새 시즌 시작`,`restart`,``,``,`primary`):L(`주 마감 →`,`advance`,``,T.cash<t,`primary`)}</div>
+        </div>
+      </div>
+      <aside class="workroom">
+        <div class="room-title"><span aria-hidden="true">${x[D][0]}</span><h2>${O?`운영 일지`:T.result?T.result:x[D][1]}</h2></div>
+        <div class="room-content">
+          ${O?V():T.result?`<p>시즌 목표는 현금 4,200만 원과 평판 10입니다.</p><p>최종 현금 <strong>${S(T.cash)}</strong> · 평판 <strong>${T.fame}</strong></p>${V()}`:`<p class="guide">${r}</p>${n[D](e)}`}
+        </div>
+      </aside>
+    </div>
+    <p class="notification" role="status">${F||T.log[0]}</p>
+    
+    </div>${Y()}${X()}`,M&&y.querySelector(`[data-action="hit"]`)?.focus(),j&&y.querySelector(`[data-action="close-premiere"]`)?.focus()}function Q(e){try{localStorage.setItem(b,JSON.stringify(T))}catch{}Z(),e&&y.querySelector(e)?.focus({preventScroll:!0})}function $(e,t,n,r=0){T.tasks[e]=t,delete T.bookings[e],T.performance??={},T.performance[e]=r,n&&(T.bookings[e]=n)}y.addEventListener(`click`,e=>{let t=e.target.closest(`button[data-action]`);if(!t||t.disabled)return;let{action:n,id:i}=t.dataset,a=I(),l=T.log[0];if(n===`close-premiere`)j=null;else if(n===`home`)k=null;else if(n===`approach`)A=Number(i),F=`후보의 프로필을 열었어요. 테스트 촬영 또는 영입을 제안할 수 있어요.`;else if(n===`room`)D=i,O=!1,i!==`scout`&&(k=null);else if(n===`model`)E=Number(i),O=!1;else if(n===`sound`)P=!P,R();else if(n===`journal`)O=!O;else if(n===`restart`)T=o(),E=T.roster[0].id,D=`scout`,O=!1,k=null,A=null,F=``;else if(T.result)return;else if(n===`street`||n===`head`)ee(T,n,Number(i)),n===`street`&&T.visits.street&&(k=Number(i),A=null);else if(n===`advance`){let e=new Map(T.roster.map(e=>[e.id,e.portfolio.length])),t={...T.bookings};te(T),k=null,A=null;let n=T.ledger?.at(-1);if(n?.wins){let r=T.roster.filter(n=>t[n.id]&&n.portfolio.length>e.get(n.id)).map(e=>({model:e,job:t[e.id].name}));j={...n,wins:r}}n&&(F=n.week+`주 차 · `+n.wins+`건 수주 · 주간 손익 `+C(n.income-n.cost)),R(!!n?.wins)}else if(n===`train`||n===`photo`){let e=n===`train`?`train`+i:`test`;if(T.tasks[a.id]===e)return;M={kind:n,task:e,id:a.id}}else if(n===`hit`||n===`skip`||n===`cancel`){if(!M)return;if(n!==`cancel`){let e=y.querySelector(`.timing`).getBoundingClientRect(),t=y.querySelector(`.timing i`).getBoundingClientRect(),r=(t.left-e.left+t.width/2)/e.width,i=n===`hit`&&r>=.43&&r<=.66;$(M.id,M.task,null,i?2:0),F=i?`타이밍 성공! 이번 일정에 보너스가 적용돼요.`:`주간 일정에 등록했어요.`,n===`hit`&&R(i)}M=null}else if(n===`rest`)$(a.id,`rest`),F=a.name+`의 일정을 휴식으로 바꿨어요.`;else if(n===`book`){let e=r[Number(i)];if(!s(T).includes(e)||c(a,e))return;$(a.id,`booking`,e),F=a.name+`을(를) `+e.name+`에 추천했어요.`}else if(n===`upgrade`)_(T);else{let e=T.market.find(e=>e.id===Number(i));if(!e)return;n===`assess`?h(T,e):(n===`hire`||n===`premium`)&&g(T,e,n===`premium`)}![`advance`,`restart`].includes(n)&&T.log[0]!==l&&(F=T.log[0],R()),Q(`[data-action="${n}"][data-id="${CSS.escape(i)}"]`)}),y.addEventListener(`keydown`,e=>{e.key===`Escape`&&(M||j)&&(M=null,j=null,Q())}),Z(),window.__screen={id:`agency-season`,ready:!0};
