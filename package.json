@@ -1,0 +1,13 @@
+{
+  "name": "model-tycoon",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode release --open /play/",
+    "build:release": "vite build --mode release && node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  }
+}
