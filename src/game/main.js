@@ -1,10 +1,12 @@
 import './style.css';
+import { createOffice } from './office.js';
 import {
   BRANDS, LIMIT, OVERHEAD, TALENTS, DISTRICTS, newGame, jobs, odds, rejectionReason,
   clientWins, bookingRevenue, canSpend, scout, assess, hire, budget, endWeek, buildStudio,
 } from './season.js';
 
 const root = document.querySelector('#game');
+const office = createOffice();
 const key = 'model-tycoon-season-v1';
 const rooms = {
   scout: ['⌖', '거리 캐스팅'],
@@ -136,7 +138,7 @@ function bookingView(model) {
     }).join('')}</div>`;
 }
 
-function scene(model) {
+function scene() {
   if (street !== null && room === 'scout' && !state.result) {
     const candidates = state.market.filter(candidate=>candidate.kind === 'street');
     return `<div class="agency-scene street-scene" aria-label="거리 캐스팅 현장">
@@ -151,7 +153,7 @@ function scene(model) {
   return `<div class="agency-scene" aria-label="서울 에이전시">
     <div class="scene-vignette"></div>
     ${Object.entries(rooms).map(([id,[icon,label]])=>`<button type="button" class="room room-${id}" data-action="room" data-id="${id}" aria-pressed="${room===id}"><b aria-hidden="true">${icon}</b><span>${label}</span></button>`).join('')}
-    <div class="actor actor-${room}" aria-hidden="true">${portrait(model)}<span>${model.name}</span></div>
+    <div class="office-floor" aria-label="에이전시 일과"><span class="office-clock">09:00 출근</span></div>
     <div class="scene-title"><span>SEOUL</span><strong>에이전시</strong></div>
   </div>`;
 }
@@ -184,14 +186,14 @@ function render() {
   const remaining = budget(state);
   const onRoom = {scout:marketView, photo:photoView, train:trainingView, booking:bookingView};
   const prompt = state.week === 1 && !Object.keys(state.tasks).length ?
-    '첫 주예요. 신인을 만나거나, 소속 모델을 골라 브랜드에 추천해 보세요.' : '모델마다 이번 주 일정을 하나씩 진행할 수 있어요.';
+    '사무실의 모델을 누르고 업무를 지시하세요. 거리로 나가 신인도 만날 수 있어요.' : '모델마다 이번 주 일정을 하나씩 진행할 수 있어요.';
   root.innerHTML = `<div class="shell ${challenge || premiere ? 'is-challenging' : ''}" ${challenge || premiere ? 'inert' : ''}>
     <header class="top"><div class="wordmark">MODEL HOUSE <small>모델 키우기 타이쿤</small></div>
       <div class="hud"><span>주차 <b>${Math.min(state.week,LIMIT)}/${LIMIT}</b></span><span>보유금 <b>${money(state.cash)}</b></span><span>평판 <b>${state.fame}</b></span></div>
       ${button(sound ? '효과음 켜짐' : '효과음 꺼짐','sound')}</header>
     <div class="game-layout">
       <div class="world">
-        ${scene(model)}
+        ${scene()}
         ${modelPicker()}
         <div class="week-footer">
           ${!state.result && remaining > state.cash ? '<p class="budget-warning" role="alert">예정 비용이 보유금을 넘었어요. 훈련·촬영 일정을 줄이거나 원정 의뢰를 취소하면 주를 마감할 수 있어요.</p>' : ''}
@@ -212,6 +214,7 @@ function render() {
     <p class="notification" role="status">${reported || state.log[0]}</p>
     ${import.meta.env.MODE === 'release' ? '' : '<a class="sh-back" href="../">← 프로젝트 대시보드</a>'}
     </div>${challengeDialog()}${premiereDialog()}`;
+  office.attach(root.querySelector('.office-floor'), state, selectedId, portrait);
   if (challenge) root.querySelector('[data-action="hit"]')?.focus();
   if (premiere) root.querySelector('[data-action="close-premiere"]')?.focus();
 }
@@ -227,7 +230,11 @@ function schedule(modelId, task, job, score = 0) {
   delete state.bookings[modelId];
   state.performance ??= {};
   state.performance[modelId] = score;
-  if (job) state.bookings[modelId] = job;
+  if (job) {
+    state.bookings[modelId] = job;
+    office.notify('manager','briefing','브랜드 미팅 준비');
+  } else if (task === 'test') office.notify('camera','photo','테스트 촬영 준비');
+  else if (task.startsWith('train')) office.notify('coach','train','모델 지도');
 }
 
 root.addEventListener('click', event => {
@@ -244,10 +251,14 @@ root.addEventListener('click', event => {
     focusedCandidate = Number(id);
     reported = '후보의 프로필을 열었어요. 테스트 촬영 또는 영입을 제안할 수 있어요.';
   } else if (action === 'room') { room = id; showJournal = false; if (id !== 'scout') street = null; }
-  else if (action === 'model') { selectedId = Number(id); showJournal = false; }
+  else if (action === 'model' || action === 'office-model') {
+    selectedId = Number(id);
+    showJournal = false;
+    if (action === 'office-model') room = office.roomFor(id);
+  }
   else if (action === 'sound') { sound = !sound; playSound(); }
   else if (action === 'journal') showJournal = !showJournal;
-  else if (action === 'restart') { state = newGame(); selectedId = state.roster[0].id; room = 'scout'; showJournal = false; street = null; focusedCandidate = null; reported = ''; }
+  else if (action === 'restart') { state = newGame(); office.reset(); selectedId = state.roster[0].id; room = 'scout'; showJournal = false; street = null; focusedCandidate = null; reported = ''; }
   else if (state.result) return;
   else if (action === 'street' || action === 'head') {
     scout(state,action,Number(id));

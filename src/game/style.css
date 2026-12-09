@@ -28,11 +28,6 @@ small{color:var(--muted)}
 .room[aria-pressed=true]{background:var(--mint);color:#18302b;border-color:white;box-shadow:0 0 18px #aef0d88a}
 .room[aria-pressed=true] b{color:inherit}
 .room-scout{left:23%;top:76%}.room-photo{left:29%;top:37%}.room-train{left:77%;top:76%}.room-booking{left:74%;top:37%}
-.actor{position:absolute;z-index:1;left:30%;top:69%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;transition:left .45s ease,top .45s ease;pointer-events:none}
-.actor .portrait{width:clamp(32px,6vw,80px);border:2px solid var(--mint);border-radius:50%;box-shadow:0 4px 13px #100815ab;animation:breathe 2.8s ease-in-out infinite}
-.actor>span:last-child{font-size:.72rem;background:#211526e8;padding:2px 6px;border-radius:8px;white-space:nowrap}
-.actor-photo{left:30%;top:27%}.actor-train{left:76%;top:65%}.actor-booking{left:74%;top:27%}
-@keyframes breathe{50%{transform:translateY(-4px)}}
 .portrait{display:block;flex:none;width:64px;aspect-ratio:1;background:#573a4e url('./art/portraits.webp') no-repeat;background-size:300% 200%;border-radius:8px}
 .face-0{background-position:0 0}.face-1{background-position:50% 0}.face-2{background-position:100% 0}.face-3{background-position:0 100%}.face-4{background-position:50% 100%}.face-5{background-position:100% 100%}
 .roster{display:flex;gap:8px;overflow-x:auto;padding:10px 4px}
@@ -76,8 +71,8 @@ small{color:var(--muted)}
 .timing i{position:absolute;left:0;top:0;width:3px;height:100%;background:white;animation:needle 800ms linear infinite alternate}
 @keyframes needle{to{left:calc(100% - 3px)}}
 @media(max-width:820px){.game-layout{grid-template-columns:minmax(0,1fr)}.workroom{max-height:none}.room-title{position:static}.top{margin-bottom:8px}}
-@media(max-width:450px){.room{padding:2px 7px;min-height:29px}.actor>span:last-child{display:none}.wordmark{font-size:1.35rem}.hud{order:3;width:100%}.hud span{flex:1;text-align:center;padding:5px}.top>button{font-size:.7rem;min-height:30px}}
-@media(prefers-reduced-motion:reduce){.actor{transition:none}.actor .portrait,.flash{animation:none}}
+@media(max-width:450px){.room{padding:2px 7px;min-height:29px}.wordmark{font-size:1.35rem}.hud{order:3;width:100%}.hud span{flex:1;text-align:center;padding:5px}.top>button{font-size:.7rem;min-height:30px}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
 .street-scene{background-image:url('./art/street.webp')}.scene-back{position:absolute;z-index:3;left:4%;top:5%;background:#2a1b2de8}
 .street-actor{position:absolute;left:35%;top:69%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:4px;background:#241725df;box-shadow:0 8px 25px #1a1420aa}
 .street-actor-1{left:68%;top:63%}.street-actor .portrait{width:clamp(48px,8vw,104px)}.street-actor[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
@@ -85,3 +80,31 @@ small{color:var(--muted)}
 .premiere ul{padding-left:20px;line-height:1.6}
 .budget-warning{margin:12px 0 0;padding:9px 12px;border:1px solid #ba7782;border-radius:8px;background:#482837;color:#ffe0d9}
 .week-footer .budget-warning{flex:0 0 100%;color:#ffe0d9}
+.office-floor{position:absolute;inset:0;pointer-events:none;z-index:2}
+.office-clock{position:absolute;top:3%;right:3%;padding:4px 9px;border:1px solid #c891ab;border-radius:12px;background:#241725e8;color:#fff1e7;font-size:clamp(.67rem,1.4vw,.85rem)}
+.office-person{--uniform:#b37587;position:absolute;display:grid;justify-items:center;align-content:start;gap:1px;min-height:0;min-width:0;padding:0;border:0;background:none;transform:translate(calc(-50% + var(--lane)),-90%);pointer-events:none;white-space:nowrap;font-size:clamp(.54rem,1.05vw,.75rem);line-height:1.16}
+button.office-person{pointer-events:auto}button.office-person:hover:not(:disabled){background:none;filter:brightness(1.22)}
+.office-plum{--uniform:#a07ac8}.office-mint{--uniform:#68b4a0}.office-amber{--uniform:#c69a62}
+.office-body{position:relative;display:block;width:clamp(20px,4vw,47px);aspect-ratio:.76;filter:drop-shadow(0 3px 3px #25182b);transform-origin:center bottom}
+.office-torso{position:absolute;left:24%;top:32%;width:54%;height:42%;border-radius:30% 28% 12% 12%;background:linear-gradient(110deg,var(--uniform) 48%,#342632 150%);border:1px solid #ffffff3d}
+.office-leg{position:absolute;left:28%;top:65%;height:31%;width:18%;border-radius:40% 40% 7% 7%;background:#31282f;transform-origin:top center}
+.office-leg:nth-child(2){left:55%}
+.office-body .portrait,.office-head{position:absolute;left:15%;top:0;width:70%;height:auto;aspect-ratio:1;border-radius:45%;border:1px solid #f5d5c7}
+.office-head{background:linear-gradient(152deg,#382a3a 33%,#d2a789 36% 79%,#9e6b67 83%)}
+.office-name,.office-task{padding:2px 4px;border-radius:4px;background:#211528ea;color:#fff0e5}
+.office-task{color:#c9f5e3}
+.office-person[aria-pressed=true] .office-name{color:#14312a;background:#aef0da}
+.office-person[data-activity=walk] .office-leg{animation:office-step .26s ease-in-out infinite alternate}
+.office-person[data-activity=walk] .office-leg:nth-child(2){animation-direction:alternate-reverse}
+.office-person[data-activity=train] .office-body{animation:office-pose 1.7s ease-in-out infinite alternate}
+.office-person[data-activity=photo] .office-body{animation:office-pose 2.4s ease-in-out infinite alternate}
+@keyframes office-step{from{transform:rotate(-23deg)}to{transform:rotate(23deg)}}
+@keyframes office-pose{from{transform:rotate(-5deg)}to{transform:rotate(7deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.office-body,.office-leg{animation:none!important}}
+.office-person[data-activity=desk] .office-torso,.office-person[data-activity=briefing] .office-torso{animation:office-paperwork 1.9s ease-in-out infinite}
+.office-camera[data-activity=photo] .office-body::after{content:"";position:absolute;right:0;top:30%;width:22%;aspect-ratio:1;background:#fff5d9;border-radius:50%;animation:office-shutter 3s steps(1) infinite}
+@keyframes office-paperwork{50%{transform:rotate(6deg) translateY(2px)}}
+@keyframes office-shutter{0%,5%{opacity:0}3%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.office-torso,.office-camera .office-body::after{animation:none!important}}
+.office-person{width:clamp(24px,4vw,46px);transform:translate(calc(-50% + var(--lane,0)*clamp(30px,4.5vw,51px)),-90%)}
+.office-person>*{pointer-events:none}
